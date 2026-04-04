@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write   # needed to create releases and upload assets
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build plugin
+        run: npm run dist
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body: |
+            ## Installation
+
+            1. Download `com.ilp.joplin-evernote-secrets.jpl` below.
+            2. In Joplin go to **Tools → Options → Plugins**, click the gear icon and choose **Install from file**.
+          files: |
+            publish/com.ilp.joplin-evernote-secrets.jpl
+            publish/com.ilp.joplin-evernote-secrets.json
+          fail_on_unmatched_files: true

@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "id": "com.bcis.evernote-secrets",
+  "app_min_version": "2.13",
+  "name": "Evernote Secrets",
+  "description": "Inline decrypt/encrypt Evernote-format AES-128-CBC secrets (RU5DM… blobs).",
+  "version": "1.0.0",
+  "author": "Charlie Jones",
+  "homepage_url": "https://github.com/charliejones1/joplin-plugin-evernote-secrets",
+  "keywords": ["encryption", "evernote", "secrets"]
+}

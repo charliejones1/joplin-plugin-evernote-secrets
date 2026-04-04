@@ -1,0 +1,127 @@
+/* joplin-evernote-secrets: decryptor.css */
+
+/* Used by JS to hide/show elements — avoids relying on inline style= which Joplin may sanitise */
+.enc-hidden { display: none !important; }
+
+.enc-widget {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  vertical-align: top;
+  font-family: var(--joplin-font-family, system-ui, sans-serif);
+  font-size: 0.875em;
+}
+
+.enc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: opacity 0.1s;
+}
+.enc-btn:hover   { opacity: 0.75; }
+.enc-btn:active  { opacity: 0.5; }
+.enc-btn:disabled { opacity: 0.4; cursor: default; }
+
+.enc-lock-btn {
+  color: var(--joplin-color, #333);
+  border-color: var(--joplin-divider-color, #ccc);
+}
+
+.enc-go-btn {
+  color: #2563eb;
+  border-color: #2563eb;
+  font-weight: 600;
+}
+
+.enc-cancel-btn {
+  color: var(--joplin-color, #666);
+  border-color: var(--joplin-divider-color, #ccc);
+  opacity: 0.6;
+}
+
+.enc-copy-btn,
+.enc-hide-btn {
+  font-size: 0.8em;
+  opacity: 0.65;
+  color: var(--joplin-color, #555);
+  border-color: var(--joplin-divider-color, #ccc);
+}
+
+.enc-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.enc-password {
+  padding: 2px 6px;
+  border: 1px solid var(--joplin-divider-color, #ccc);
+  border-radius: 4px;
+  background: var(--joplin-background-color, #fff);
+  color: var(--joplin-color, #333);
+  font-size: inherit;
+  font-family: inherit;
+  width: 150px;
+}
+.enc-password:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: -1px;
+}
+
+.enc-output {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.enc-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.enc-plaintext {
+  display: block;
+  font-family: var(--joplin-editor-font-family, monospace);
+  font-size: 0.9em;
+  background: var(--joplin-background-color-3, #f0f0f0);
+  color: var(--joplin-color, #333);
+  padding: 6px 10px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+  min-width: 200px;
+}
+
+.enc-html {
+  display: block;
+  background: var(--joplin-background-color-3, #f0f0f0);
+  color: var(--joplin-color, #333);
+  padding: 6px 10px;
+  border-radius: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  min-width: 200px;
+  /* span element — force block rendering */
+  width: 100%;
+}
+
+.enc-error {
+  color: #dc2626;
+  font-size: 0.8em;
+  margin-left: 4px;
+}

@@ -1,0 +1,3 @@
+{
+	"extraScripts": ["contentScript/markdownDecryptor.ts"]
+}
